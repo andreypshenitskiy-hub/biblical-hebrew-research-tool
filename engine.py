@@ -282,3 +282,20 @@ def run_template(api, template, word_index, books_allowed=None, corpus_set=None,
             # every in-scope match, so stats/charts use the full count, not the cap
             "sections": [(r["book"], r["chapter"], r["verse"]) for r in in_scope]}
     return in_scope[:max_results], info
+
+
+# ── Precomputed inventory (saves loading ~30 features at start-up) ────────────
+def save_inventory(inv, path):
+    import json
+    data = dict(inv)
+    data["counts"] = {f"{o}|{f}": v for (o, f), v in inv["counts"].items()}
+    with open(path, "w", encoding="utf-8") as fh:
+        json.dump(data, fh, ensure_ascii=False)
+
+
+def load_inventory(path):
+    import json
+    with open(path, encoding="utf-8") as fh:
+        data = json.load(fh)
+    data["counts"] = {tuple(k.split("|", 1)): v for k, v in data["counts"].items()}
+    return data

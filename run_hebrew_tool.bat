@@ -32,9 +32,9 @@ echo Checking dependencies ^(streamlit, text-fabric, plotly, pandas^)...
 python -m pip install --upgrade pip >nul
 python -m pip install -r requirements.txt
 
-REM --- 4. Ensure the BHSA dataset is present (first run downloads ~1 GB) ---
-echo Ensuring the ETCBC/BHSA dataset is available ^(first run downloads ~1 GB^)...
-python -c "from tf.app import use; use('etcbc/bhsa', silent='deep')"
+REM --- 4. Ensure the BHSA dataset is present (downloaded once) ---
+echo Ensuring the ETCBC/BHSA dataset is available ^(first run downloads it once^)...
+python -c "import data_loader as DL; DL.locate_or_fetch()"
 
 REM --- 5. Launch the app ---
 echo.

@@ -44,6 +44,9 @@ built on the ETCBC/BHSA database (via Text-Fabric) with a Streamlit interface.
 | `builder.py` | the guided builder's matching (lexemes, suffixes, negation, order) and its translation into a Text-Fabric query |
 | `engine.py` | query-mode core on Text-Fabric's engine; the data inventory behind the dropdowns |
 | `analysis.py` | spread/dispersion, KWIC, SHEBANQ links, search record |
+| `data_loader.py` | finds or downloads BHSA and loads it with minimal memory |
+| `static/` | precomputed value counts and lexeme list (fast, light start-up) |
+| `packages.txt` | system packages for Streamlit Community Cloud (git) |
 | `theme.py` | dark and light colour schemes |
 | `labels.py` | readable names for ETCBC codes |
 | `query_help.py` | worked examples and quick guide for the query mode |
@@ -88,6 +91,23 @@ python tests/test_builder.py    # builder == previous version; builder == its TF
 python tests/test_examples.py   # every worked example runs and finds results
 python tests/test_theme.py      # colour contrast in both interfaces
 ```
+
+## Memory and online hosting
+
+The tool loads only the BHSA features it needs and adds others when a search names
+them (`data_loader.py`), and reads value counts and the lexeme list from `static/`.
+It runs in about **2 GB of memory** (Text-Fabric's default loader needs 3–4 GB), so it
+fits Streamlit Community Cloud's free tier.
+
+**Publish on Streamlit Community Cloud:** put this folder in a public GitHub repository,
+sign in at share.streamlit.io with GitHub, choose *Create app → Deploy a public app from
+GitHub*, select the repository, branch `main`, main file `app.py`, and under *Advanced
+settings* Python 3.12. The first start downloads the data (~100 MB) and prepares it
+(about a minute); after that it starts in under a minute. Apps sleep after 12 hours
+without visitors and wake on the next visit.
+
+If BHSA's counts ever change (a new data version), regenerate the static files:
+`python tools/build_static.py`.
 
 ## Data and licence
 

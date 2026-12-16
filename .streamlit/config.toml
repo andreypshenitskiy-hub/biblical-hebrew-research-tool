@@ -2,3 +2,7 @@
 # Page colours, dark/light, come from theme.py and the Interface switch in the app.
 [theme]
 primaryColor = "#c99a45"
+
+[client]
+# Hide Streamlit's developer menu (Deploy button etc.) from visitors.
+toolbarMode = "minimal"

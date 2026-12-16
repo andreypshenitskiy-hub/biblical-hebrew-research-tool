@@ -42,8 +42,9 @@ def build_lexicon(api):
         e = {"key": f"{F.lex.v(lx)}|{F.language.v(lx)}", "lex": F.lex.v(lx),
              "language": F.language.v(lx), "sp": F.sp.v(lx), "gloss": F.gloss.v(lx) or "",
              "freq": F.freq_lex.v(lx) or 0,
-             "voc": F.voc_lex_utf8.v(lx) or F.lex_utf8.v(lx) or ""}
-        by_cons[norm_heb(F.lex_utf8.v(lx))].append(e)
+             "voc": F.voc_lex_utf8.v(lx) or F.lex_utf8.v(lx) or "",
+             "cons": norm_heb(F.lex_utf8.v(lx))}
+        by_cons[e["cons"]].append(e)
         by_code[e["lex"].upper()].append(e)
     for d in (by_cons, by_code):
         for v in d.values():
@@ -466,3 +467,43 @@ def clauses_to_template(clauses):
     for i in range(1, len(active)):
         lines.append(f"c{i} <: c{i + 1}")
     return "\n".join(lines)
+
+
+def save_lexicon(lexicon, path):
+    import json
+    with open(path, "w", encoding="utf-8") as fh:
+        json.dump(list(lexicon["entries"].values()), fh, ensure_ascii=False)
+
+
+def load_lexicon(path):
+    """Rebuild the lexicon from a saved entry list (no lexeme features needed)."""
+    import json
+    with open(path, encoding="utf-8") as fh:
+        entries = json.load(fh)
+    by_cons, by_code = defaultdict(list), defaultdict(list)
+    for e in entries:
+        by_cons[e.get("cons") or norm_heb(e["voc"])].append(e)
+        by_code[e["lex"].upper()].append(e)
+    for d in (by_cons, by_code):
+        for v in d.values():
+            v.sort(key=lambda e: -e["freq"])
+    return {"by_cons": dict(by_cons), "by_code": dict(by_code),
+            "entries": {e["key"]: e for e in entries}}
+
+
+EXTRA_WORD_FEATURES = {"ls": "ls", "nametype": "nametype", "prs_ps": "prs_ps",
+                       "prs_nu": "prs_nu", "prs_gn": "prs_gn"}
+
+
+def features_needed(word_constraints):
+    """Optional features a set of word constraints needs loaded (lean mode)."""
+    need = set()
+    for wc in word_constraints:
+        for key, feat in EXTRA_WORD_FEATURES.items():
+            if allowed_set(wc.get(key)):
+                need.add(feat)
+    return sorted(need)
+
+
+def all_word_constraints(clauses):
+    return [wc for cc in clauses for pc in cc.get("phrases", []) for wc in pc.get("words", [])]

@@ -6,7 +6,7 @@ Copyright (c) 2026  Andrey Pshenitskiy
 Contact: andrey.pshenitskiy@gmail.com
 All rights reserved.
 
-This software (app.py, analysis.py, builder.py, engine.py, labels.py, query_help.py, theme.py, corpora.py, and
+This software (app.py, analysis.py, builder.py, data_loader.py, engine.py, labels.py, query_help.py, theme.py, corpora.py, and
 accompanying scripts, tests and files, the "Software") was developed as part of an academic research project on the
 diachronic linguistics of Biblical Hebrew. It is made available for personal,
 academic, and non-commercial research and teaching use.

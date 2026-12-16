@@ -8,12 +8,13 @@
 import streamlit as st
 import pandas as pd
 import plotly.express as px
-import json, copy
+import json, copy, os
 from corpora import build_corpus_nodes
 import engine as EN
 import labels as LB
 import query_help as QH
 import builder as B
+import data_loader as DL
 import analysis as AN
 
 st.set_page_config(
@@ -84,30 +85,27 @@ def _ms(label, opts, current, fmt, key, help=None):
     return st.multiselect(label, choices, default=cur, format_func=fmt, key=key, help=help)
 
 # ── TF loading ────────────────────────────────────────────────────────────────
-@st.cache_resource(show_spinner="Loading ETCBC Hebrew Bible data…")
+@st.cache_resource(show_spinner="Loading the ETCBC Hebrew Bible data (first start downloads ~100 MB)…")
 def load_tf():
-    import os
-    loc = os.environ.get("BHRT_TF_LOCATION")
-    if loc:  # offline / custom data folder: plain Text-Fabric
-        # Load a core set only; any other feature a query names is loaded on
-        # demand by engine.ensure_features (loading all ~110 at once needs GBs).
-        from tf.fabric import Fabric
-        core = ("otype g_word_utf8 trailer_utf8 g_cons_utf8 lex pdp sp vs vt gn nu ps st "
-                "language function typ rela domain mother book chapter verse gloss freq_lex "
-                "lex_utf8 voc_lex_utf8 prs prs_ps prs_nu prs_gn ls nametype")
-        api = Fabric(locations=loc, silent="deep").load(core, silent="deep")
-        return None, api
-    from tf.app import use
-    A = use("etcbc/bhsa", hoist=False, silent=True)
-    return A, A.api
+    # Core features only; others load when a search names them (data_loader.py).
+    _loc, api = DL.load_lean()
+    return None, api
+
+_STATIC = os.path.join(os.path.dirname(os.path.abspath(__file__)), "static")
 
 @st.cache_resource(show_spinner="Taking stock of every feature value in BHSA…")
 def get_lexicon(_api):
+    f = os.path.join(_STATIC, "lexicon.json")
+    if os.path.exists(f):
+        return B.load_lexicon(f)
     EN.ensure_features(_api, ["lex_utf8", "voc_lex_utf8", "gloss", "freq_lex"])
     return B.build_lexicon(_api)
 
 @st.cache_resource(show_spinner="Taking stock of every feature value in BHSA…")
 def get_inventory(_api):
+    f = os.path.join(_STATIC, "inventory.json")
+    if os.path.exists(f):
+        return EN.load_inventory(f)
     return EN.build_inventory(_api)
 
 @st.cache_resource(show_spinner="Building indices…")
@@ -764,6 +762,7 @@ if run:
                       "cl_rel_exc": st.session_state.single_cl_rel_exc,
                       "cl_dom": st.session_state.single_cl_dom,
                       "neg": st.session_state.single_neg}
+            EN.ensure_features(api, B.features_needed([params]))
             matches = B.search_single(api, word_index, params, books_to_search,
                                       corpus_set=active_corpus)
             builder_all = [(b, c, v) for _w, b, c, v in matches]
@@ -773,6 +772,7 @@ if run:
 
         elif mode == "structure":
             clause_constraints = [st.session_state.clauses[0]]
+            EN.ensure_features(api, B.features_needed(B.all_word_constraints(clause_constraints)))
             matches = B.search_structure(api, clause_chapter, clause_constraints,
                                          books_to_search, corpus_set=active_corpus)
             builder_all = [(b, c, v) for _w, b, c, v, _s, _h in matches]
@@ -781,6 +781,7 @@ if run:
                                              highlight_nodes=highlight))
 
         elif mode == "sequence":
+            EN.ensure_features(api, B.features_needed(B.all_word_constraints(st.session_state.clauses)))
             matches = B.search_structure(api, clause_chapter, st.session_state.clauses,
                                          books_to_search, corpus_set=active_corpus)
             builder_all = [(b, c, v) for _w, b, c, v, _s, _h in matches]
