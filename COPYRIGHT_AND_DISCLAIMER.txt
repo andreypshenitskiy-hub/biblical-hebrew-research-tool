@@ -1,0 +1,72 @@
+================================================================================
+Biblical Hebrew Research Tool  —  COPYRIGHT & DISCLAIMER
+================================================================================
+
+Copyright (c) 2026  Andrey Pshenitskiy
+Contact: andrey.pshenitskiy@gmail.com
+All rights reserved.
+
+This software (app.py, analysis.py, builder.py, engine.py, labels.py, query_help.py, theme.py, corpora.py, and
+accompanying scripts, tests and files, the "Software") was developed as part of an academic research project on the
+diachronic linguistics of Biblical Hebrew. It is made available for personal,
+academic, and non-commercial research and teaching use.
+
+--------------------------------------------------------------------------------
+1. WARRANTY DISCLAIMER
+--------------------------------------------------------------------------------
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS
+FOR A PARTICULAR PURPOSE, AND NON-INFRINGEMENT. IN NO EVENT SHALL THE AUTHOR BE
+LIABLE FOR ANY CLAIM, DAMAGES, OR OTHER LIABILITY, WHETHER IN AN ACTION OF
+CONTRACT, TORT, OR OTHERWISE, ARISING FROM, OUT OF, OR IN CONNECTION WITH THE
+SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+--------------------------------------------------------------------------------
+2. SCHOLARLY DISCLAIMER
+--------------------------------------------------------------------------------
+This tool retrieves and displays linguistic data; it does not, by itself,
+produce authoritative results. Any semantic classifications, aspect judgements
+(e.g. habitual / non-habitual / ambiguous; habitual / progressive / stative /
+spurious), corpus definitions, and source-critical assignments (e.g. the P
+strata after Polzin) reflect the scholarly judgement of the author and/or the
+cited secondary literature. They are interpretive, may be revised, and should be
+verified independently against the primary text and critical editions before
+being relied upon in publication. The Software is a research aid, not a
+substitute for consulting the sources.
+
+--------------------------------------------------------------------------------
+3. THIRD-PARTY DATA AND COMPONENTS
+--------------------------------------------------------------------------------
+This Software does NOT contain or redistribute the biblical text or the
+linguistic database. Those are obtained separately by the end user (via
+Text-Fabric) and remain governed by their own licences:
+
+* ETCBC / BHSA linguistic database (version 2021)
+  Eep Talstra Centre for Bible and Computer (ETCBC), VU Amsterdam.
+  Licensed under Creative Commons Attribution-NonCommercial 4.0 (CC BY-NC 4.0).
+  DOI: 10.17026/dans-z6y-skyh
+  Cite: Constantijn Sikkel, Dirk Roorda, Cody Kingham, Christiaan Erwich,
+  et al.; and W. Th. van Peursen, E. Talstra, C. Sikkel, D. Roorda (2015),
+  "Biblia Hebraica Stuttgartensia (Amstelodamensis)."
+  NOTE: because BHSA is CC BY-NC, use of this Software together with that data
+  is limited to NON-COMMERCIAL purposes, with attribution.
+
+* Underlying text: Biblia Hebraica Stuttgartensia (BHS),
+  ed. K. Elliger & W. Rudolph, Deutsche Bibelgesellschaft, Stuttgart.
+
+* Text-Fabric — (c) Dirk Roorda / DANS. Released under the MIT License.
+
+* Streamlit, pandas, Plotly and other Python packages — each under its own
+  respective open-source licence (see the projects for details).
+
+Use of this Software must comply with the licences of all of the above.
+
+--------------------------------------------------------------------------------
+4. CITATION
+--------------------------------------------------------------------------------
+If this Software or its output contributes to published work, please cite the
+BHSA dataset (DOI above) and Text-Fabric, and acknowledge this tool as:
+  "Andrey Pshenitskiy, Biblical Hebrew Research Tool (2026), built on ETCBC/BHSA
+   via Text-Fabric."
+
+================================================================================

@@ -1,0 +1,15 @@
+# Python / environment
+__pycache__/
+*.pyc
+.venv/
+venv/
+# Local data and outputs (BHSA is downloaded by Text-Fabric, never committed)
+text-fabric-data/
+*.csv
+*.zip
+# Streamlit secrets and editor files
+.streamlit/secrets.toml
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
